@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+  font-family: "Courier New", Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #363737;
+  color: #fff;
+}
+
+.game-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  width: min(65vw, 260px);
+  aspect-ratio: 5 / 8;
+  background: transparent;
+  border: none;
+  padding: 0;
+  touch-action: none;
+  margin: 0 auto;
+}
+
+.transition-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #363737;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s ease-in-out;
+  pointer-events: none;
+  text-transform: lowercase;
+}
+
+.transition-text.visible {
+  opacity: 1;
+}
+
+.transition-text.hidden {
+  opacity: 0;
+}
+
+.game-board {
+  transition: opacity 0.35s ease-in-out;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: clamp(0.8rem, 2.3vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  text-transform: lowercase;
+}
+
+.tile.ground,
+.tile.wall,
+.tile.button,
+.tile.button-active,
+.tile.door-closed,
+.tile.door-open,
+.tile.stone,
+.tile.player {
+  background: transparent;
+  color: #fff;
+}
+
+.game-board.won .tile {
+  color: #fff;
+}
